@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StackList } from "@/components/StackList";
@@ -40,13 +41,31 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article>
-      <h1 className="font-display text-3xl font-bold">{project.title}</h1>
-      <p className="mt-4 max-w-prose text-lg text-muted">{project.summary}</p>
+      <h1
+        className="reveal font-display text-3xl font-bold"
+        style={{ "--reveal-delay": "0ms" } as CSSProperties}
+      >
+        {project.title}
+      </h1>
+      <p
+        className="reveal mt-4 max-w-prose text-lg text-muted"
+        style={{ "--reveal-delay": "90ms" } as CSSProperties}
+      >
+        {project.summary}
+      </p>
 
-      <StackList stack={project.stack} className="mt-6" />
+      <div
+        className="reveal mt-6"
+        style={{ "--reveal-delay": "180ms" } as CSSProperties}
+      >
+        <StackList stack={project.stack} />
+      </div>
 
       {visibleLinks.length > 0 && (
-        <p className="mt-4 flex flex-wrap gap-6">
+        <p
+          className="reveal mt-4 flex flex-wrap gap-6"
+          style={{ "--reveal-delay": "270ms" } as CSSProperties}
+        >
           {visibleLinks.map(([label, href]) => (
             <a key={label} href={href} className="neon-link">
               {label}
@@ -56,8 +75,13 @@ export default async function ProjectPage({ params }: Props) {
       )}
 
       <div className="mt-10 space-y-8">
-        {sections.map(({ heading, body }) => (
-          <section key={heading} aria-labelledby={`${heading.toLowerCase()}-h`}>
+        {sections.map(({ heading, body }, i) => (
+          <section
+            key={heading}
+            aria-labelledby={`${heading.toLowerCase()}-h`}
+            className="reveal"
+            style={{ "--reveal-delay": `${360 + i * 90}ms` } as CSSProperties}
+          >
             <h2
               id={`${heading.toLowerCase()}-h`}
               className="font-display text-xl font-semibold"

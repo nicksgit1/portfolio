@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -11,7 +12,10 @@ export default function Home() {
       <Hero />
 
       <section aria-labelledby="featured-heading">
-        <div className="flex items-baseline justify-between">
+        <div
+          className="reveal flex items-baseline justify-between"
+          style={{ "--reveal-delay": "270ms" } as CSSProperties}
+        >
           <h2
             id="featured-heading"
             className="font-display text-2xl font-semibold"
@@ -23,8 +27,14 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-6 grid gap-6">
-          {featured.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {featured.map((project, i) => (
+            <div
+              key={project.slug}
+              className="reveal"
+              style={{ "--reveal-delay": `${360 + i * 90}ms` } as CSSProperties}
+            >
+              <ProjectCard project={project} />
+            </div>
           ))}
         </div>
       </section>

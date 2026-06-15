@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { site } from "@/content/site";
 import avatar from "@/assets/avatar2.jpg";
@@ -11,7 +12,10 @@ export function Hero() {
   return (
     <section aria-labelledby="intro-heading">
       <div className="hero-card">
-        <div className="hero-avatar">
+        <div
+          className="hero-avatar reveal"
+          style={{ "--reveal-delay": "0ms" } as CSSProperties}
+        >
           <Image
             src={avatar}
             alt={`Cartoon portrait of ${site.name}`}
@@ -22,11 +26,17 @@ export function Hero() {
         </div>
         <h1
           id="intro-heading"
-          className="neon-script text-5xl leading-tight sm:text-6xl"
+          className="neon-script reveal text-5xl leading-tight sm:text-6xl"
+          style={{ "--reveal-delay": "90ms" } as CSSProperties}
         >
           {site.name}
         </h1>
-        <p className="text-base text-muted">{site.tagline}</p>
+        <p
+          className="reveal text-base text-muted"
+          style={{ "--reveal-delay": "180ms" } as CSSProperties}
+        >
+          {site.tagline}
+        </p>
       </div>
     </section>
   );

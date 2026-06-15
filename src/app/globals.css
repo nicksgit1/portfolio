@@ -6,6 +6,8 @@
 @import "./scene.css" layer(components);
 /* Home-page hero frame art — same layering contract as scene.css. */
 @import "./hero.css" layer(components);
+/* One-shot entrance reveal (.reveal) — same layering contract. */
+@import "./entrance.css" layer(components);
 
 /*
  * Design tokens — retrowave palette.
