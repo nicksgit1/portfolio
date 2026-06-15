@@ -1,47 +1,82 @@
 /*
- * Neon "power-on" flicker for the hero wordmark. On first paint the
- * name buzzes to life like a neon sign — a few rapid stutters, then a
- * steady glow that never moves again. A one-shot entrance, not ambient
- * motion, so it stays clear of the static-scene rule.
+ * Faulty-neon power-on for the hero wordmark, after the classic neon-sign
+ * flicker (codepen.io/nodws/pen/WNjXbr). The whole sign fades up while two
+ * interior letters struggle and stutter like a tube catching, then the
+ * whole thing holds steady and never moves again. A one-shot entrance, not
+ * the source pen's infinite buzz — a looping flicker would be ambient
+ * motion, which the static-scene rule and WCAG 2.2.2 rule out — so every
+ * animation here is finite and settles fully lit.
  *
- * Opt-in modifier (.wordmark-power-on) layered on top of .neon-script so
- * the base wordmark class stays free of behaviour. Only opacity is
- * animated — it dims the whole glyph and its layered glow together, the
- * way a real tube gates on — which keeps the effect cheap (compositor
- * only) and the text-shadow tokens in globals.css untouched.
+ * Opt-in modifiers layered on .neon-script (set in globals.css), which
+ * supplies the face and the violet glow. Only opacity animates: it dims
+ * each glyph and its layered glow together, the way a real tube gates on,
+ * which keeps the effect compositor-cheap and the glow tokens untouched.
  *
  * Imported into layer(components) like the rest of the local CSS.
  *
- * Reduced motion: the flicker is switched off (below), leaving the
+ * Reduced motion: both animations are switched off (below), leaving the
  * wordmark at its steady, fully lit resting state.
  */
+
+/* The whole sign fades up so the lit letters don't pop in. */
 .wordmark-power-on {
-  animation: neon-power-on 720ms steps(1, end) both;
+  animation: wordmark-on 340ms ease both;
 }
 
-@keyframes neon-power-on {
+@keyframes wordmark-on {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Per-letter faulty tube: the letter gutters on — a few uneven catches —
+ * then a single late stutter once lit, and holds. steps(1, end) gives the
+ * hard on/off cuts of a real tube rather than a smooth fade. The
+ * --flicker-delay (set per letter in Hero.tsx) keeps the two desynced.
+ */
+.wordmark-flicker {
+  animation: neon-letter-catch 1.7s steps(1, end) both;
+  animation-delay: var(--flicker-delay, 0.3s);
+}
+
+@keyframes neon-letter-catch {
   0% {
     opacity: 0;
   }
-  6% {
-    opacity: 0.75;
-  }
   9% {
+    opacity: 0.6;
+  }
+  11% {
     opacity: 0.1;
   }
-  14% {
-    opacity: 0.9;
+  16% {
+    opacity: 0.85;
   }
-  18% {
-    opacity: 0.25;
+  19% {
+    opacity: 0.2;
   }
   25% {
     opacity: 1;
   }
-  28% {
-    opacity: 0.45;
+  27% {
+    opacity: 0.35;
   }
-  32% {
+  31% {
+    opacity: 1;
+  }
+  /* lit, then one late flicker like the source pen, then steady */
+  72% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.2;
+  }
+  76% {
     opacity: 1;
   }
   100% {
@@ -50,7 +85,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wordmark-power-on {
+  .wordmark-power-on,
+  .wordmark-flicker {
     animation: none !important;
   }
 }
