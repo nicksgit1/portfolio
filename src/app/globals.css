@@ -6,7 +6,9 @@
 @import "./scene.css" layer(components);
 /* Home-page hero frame art — same layering contract as scene.css. */
 @import "./hero.css" layer(components);
-/* Hero wordmark power-on flicker (.wordmark-power-on) — same contract. */
+/* One-shot entrance reveal (.reveal) — same layering contract. */
+@import "./entrance.css" layer(components);
+/* Hero wordmark per-letter neon flicker (.wordmark-flicker) — same contract. */
 @import "./wordmark.css" layer(components);
 
 /*

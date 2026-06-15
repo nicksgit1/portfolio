@@ -1,0 +1,44 @@
+/*
+ * One-shot entrance reveal. On first paint the whole page fades and rises
+ * into place, staggered top-to-bottom by a per-element --reveal-delay, so
+ * the motion flows from the hero down through the project list, then
+ * settles and never moves again — an entrance, not ambient motion (so it
+ * stays clear of the static-scene rule, which targets content that keeps
+ * moving). animation-fill-mode: both holds the pre-animation state until an
+ * element's turn and the final (visible) state after, so nothing flashes
+ * early or snaps back.
+ *
+ * Imported into layer(components) like the rest of the local CSS so
+ * utilities can still override these classes.
+ *
+ * Reduced motion: the animation is switched off entirely (below), leaving
+ * every .reveal element at its natural, fully visible resting state. The
+ * motion is purely additive for visitors who haven't opted out, and the
+ * page is identical to today's for those who have.
+ */
+.reveal {
+  animation: reveal-rise 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The global reduced-motion rule only zeroes durations; an element with a
+   delay would still hold its hidden start state for that delay. Switching
+   the animation off removes the fill entirely, so content renders visible
+   immediately (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none !important;
+  }
+}
