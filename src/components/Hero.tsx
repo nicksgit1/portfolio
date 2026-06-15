@@ -22,7 +22,7 @@ export function Hero() {
         </div>
         <h1
           id="intro-heading"
-          className="neon-script text-5xl leading-tight sm:text-6xl"
+          className="neon-script wordmark-power-on text-5xl leading-tight sm:text-6xl"
         >
           {site.name}
         </h1>

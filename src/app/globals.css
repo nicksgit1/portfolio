@@ -6,6 +6,8 @@
 @import "./scene.css" layer(components);
 /* Home-page hero frame art — same layering contract as scene.css. */
 @import "./hero.css" layer(components);
+/* Hero wordmark power-on flicker (.wordmark-power-on) — same contract. */
+@import "./wordmark.css" layer(components);
 
 /*
  * Design tokens — retrowave palette.

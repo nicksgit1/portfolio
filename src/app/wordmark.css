@@ -1,0 +1,56 @@
+/*
+ * Neon "power-on" flicker for the hero wordmark. On first paint the
+ * name buzzes to life like a neon sign — a few rapid stutters, then a
+ * steady glow that never moves again. A one-shot entrance, not ambient
+ * motion, so it stays clear of the static-scene rule.
+ *
+ * Opt-in modifier (.wordmark-power-on) layered on top of .neon-script so
+ * the base wordmark class stays free of behaviour. Only opacity is
+ * animated — it dims the whole glyph and its layered glow together, the
+ * way a real tube gates on — which keeps the effect cheap (compositor
+ * only) and the text-shadow tokens in globals.css untouched.
+ *
+ * Imported into layer(components) like the rest of the local CSS.
+ *
+ * Reduced motion: the flicker is switched off (below), leaving the
+ * wordmark at its steady, fully lit resting state.
+ */
+.wordmark-power-on {
+  animation: neon-power-on 720ms steps(1, end) both;
+}
+
+@keyframes neon-power-on {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.75;
+  }
+  9% {
+    opacity: 0.1;
+  }
+  14% {
+    opacity: 0.9;
+  }
+  18% {
+    opacity: 0.25;
+  }
+  25% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 0.45;
+  }
+  32% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-power-on {
+    animation: none !important;
+  }
+}
