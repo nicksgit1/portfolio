@@ -1,8 +1,6 @@
 /*
- * Home-page hero styles. An open, centered layout: the portrait
- * dissolves into the night-sky scene, the name renders as the
- * neon-script wordmark, and the tagline runs the content width.
- * Rendered by src/components/Hero.tsx; imported by globals.css into
+ * Home-page hero styles: an open, centered layout. Rendered by
+ * src/components/Hero.tsx; imported by globals.css into
  * layer(components), same contract as scene.css.
  */
 
@@ -12,14 +10,12 @@
 }
 
 /*
- * Portrait. The artwork arrives in its original palette (warm skin,
- * teal halftone ground), so the wrapper retones it: a violet-to-pink
- * gradient supplies hue and saturation while the image composites
- * with mix-blend-mode: luminosity — the drawing's light and shadow
- * land in the site's purples. The radial mask sits on the wrapper so
- * the blended result (not the raw image) fades into the starfield;
- * its fade completes just inside every edge of the box, so the
- * image's own boundary can never print a hard line over the scene.
+ * Portrait. The artwork arrives in its original palette, so the
+ * wrapper retones it: the violet-to-pink gradient supplies hue while
+ * the image composites with mix-blend-mode: luminosity. The radial
+ * mask sits on the wrapper so the blended result (not the raw image)
+ * fades out; its fade completes just inside every edge of the box, so
+ * the image's own boundary can never print a hard line over the scene.
  * isolation keeps the blend from compositing against the page.
  */
 .hero-avatar {

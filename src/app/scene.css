@@ -18,12 +18,10 @@
  */
 
 /*
- * Mystic blur sky (site-wide). A fixed, viewport-filling layer behind
- * all content: soft radial color blooms (pink, cyan, violet) with a
- * faint halftone line screen over the bloom regions for retro-print
- * texture. Fixed positioning means content scrolls over it and the
- * gradients fade naturally — there is no edge to see. Bloom peaks are
- * kept low so text contrast over them stays within AA — verified by
+ * Mystic blur sky (site-wide): a fixed, viewport-filling layer of soft
+ * radial color blooms behind all content, with a faint halftone line
+ * screen over the bloom regions. Bloom peaks are kept low so text
+ * contrast over them stays within AA — verified by
  * scripts/check-contrast.mjs, which parses these mix percentages.
  */
 .mystic-bg {
@@ -52,10 +50,9 @@
 }
 
 /*
- * Star field. Three tiled layers of tiny radial-gradient points at
+ * Star field. Three tiled layers of radial-gradient points at
  * mismatched tile sizes, so the repetition never reads as a grid.
- * Brightness stays low (faint, decorative); static — no twinkle
- * animation, in keeping with the no-moving-content rule.
+ * Static — no twinkle animation, per the no-moving-content rule.
  */
 .mystic-bg::before {
   content: "";
@@ -90,7 +87,7 @@
       rgb(196 228 255 / 0.5) 1.3px,
       transparent 2px
     ),
-    /* sparse brighter stars, one warm pink and one cool cyan */
+    /* sparse brighter stars */
     radial-gradient(
         circle at 420px 160px,
         rgb(255 190 222 / 0.7) 1.6px,
@@ -113,19 +110,15 @@
 
 /*
  * City skyline silhouettes. Two depth layers per bottom corner of the
- * viewport, mirrored left/right via clip-path skylines — present at a
- * glance, invisible when reading. The far layer is wider, taller, and
- * closer to the sky color (atmospheric perspective); the near layer
- * hugs the screen edge in a deeper violet and carries faint lit-window
- * strips in the palette colors, echoing the reference site's side
- * buildings. Visible at every viewport size: on phones the clamp()
- * shrinks the footprint and the art stays dim enough to read over.
+ * viewport, mirrored left/right via clip-path. The far layer is wider,
+ * taller, and closer to the sky color; the near layer hugs the screen
+ * edge in a deeper violet and carries faint lit-window strips. clamp()
+ * shrinks the footprint on phones.
  *
  * The scape is anchored to the footer (bottom: 100% of it), so the
- * buildings sit exactly on the footer's glowing horizon line and
- * scroll with the page — grounding the scene while the sky behind
- * keeps its parallax drift. z-index -1 places it behind page content
- * but above the fixed sky layer (later in tree order).
+ * buildings sit on the footer's horizon line and scroll with the page.
+ * z-index -1 places it behind page content but above the fixed sky
+ * layer (later in tree order).
  */
 .city-scape {
   /* The scene's shared sizing contract. The scape must be at least as
@@ -182,12 +175,9 @@
 }
 
 /*
- * Vaporwave sun, mid-set on the horizon line between the two
- * skylines. The disc fades gold through pink to violet with scanline
- * slits cut toward its base (the classic retrowave sun); the gold
- * echoes the amber window lights in the towers. A soft warm halo
- * glows behind it. Pure CSS; it rides inside .city-scape, so it
- * settles onto the line with the same entrance as the city.
+ * Vaporwave sun, mid-set on the horizon line between the two skylines.
+ * Rides inside .city-scape, so it's clipped at the horizon and settles
+ * in with the same entrance as the city.
  */
 .city-sun {
   position: absolute;
@@ -198,7 +188,6 @@
   /* Submerged: 52% of the disc sits below the horizon line, clipped
      by the scape's overflow — a sun mid-set. */
   transform: translate(-50%, 52%);
-  /* Soft warm halo behind the visible half of the disc. */
   background: radial-gradient(
     45% 45% at 50% 32%,
     color-mix(in srgb, var(--glow-gold) 18%, transparent),
@@ -206,10 +195,10 @@
   );
 }
 
-/* The disc, with scanline slits widening toward the horizon. The
-   gradient mixes toward the background color (opaque, not
-   translucent), and the lowest band runs into the clip so it sits
-   flush on the horizon. */
+/* The disc. The gradient mixes toward the background color (opaque,
+   not translucent), and the lowest band runs into the clip so it sits
+   flush on the horizon; the mask cuts scanline slits widening toward
+   the base. */
 .city-sun::after {
   content: "";
   position: absolute;
@@ -290,11 +279,9 @@
 }
 
 /*
- * Near skyline, left. Window strips run the full height of their
- * towers (bottom-anchored, capped just under each roofline). Detail
- * layers, top of list first: an antenna beacon and a glowing cyan
- * billboard. The silhouette carries an antenna mast and a rooftop
- * water tower.
+ * Near skyline, left. The leading radial/linear layers are lit
+ * accents; the repeating gradients are window strips, bottom-anchored
+ * and capped just under each roofline. clip-path cuts the silhouette.
  */
 .city-near::before {
   background-image:
@@ -397,10 +384,8 @@
 }
 
 /*
- * Near skyline, right. Its own geometry — tallest tower at the screen
- * edge with a lit penthouse row (the warm band near its roof), an
- * antenna beacon, a pink billboard, and a water tower. Same inward
- * reach as the left side.
+ * Near skyline, right. Its own geometry (not a mirror of the left),
+ * with the same inward reach.
  */
 .city-near::after {
   background-image:
@@ -521,13 +506,12 @@
 }
 
 /*
- * Retrowave grid horizon (Footer). Purely decorative — the element is
- * aria-hidden and pointer-events-none, stretched behind the footer
- * content. A perspective-transformed plane of violet gridlines recedes
- * toward a glowing pink horizon that doubles as the footer's top
- * border. The mask keeps lines faint where text sits (contrast stays
- * effectively that of the solid background) and brightens them below.
- * Static by design: no animation, no WCAG 2.2.2 moving-content issue.
+ * Retrowave grid horizon (footer). Decorative — aria-hidden and
+ * pointer-events-none, behind the footer content. A perspective
+ * gridline plane receding to a pink horizon that doubles as the
+ * footer's top border. The mask keeps lines faint where text sits
+ * (contrast stays effectively that of the solid background) and
+ * brightens them below. Static by design — no animation (WCAG 2.2.2).
  */
 .synth-grid {
   position: absolute;
@@ -582,13 +566,12 @@
 }
 
 /*
- * Scroll-driven parallax — sky only. The blooms and stars drift a
- * little over the full page scroll while the city (anchored to the
- * footer) scrolls with the content, so the skyline stays seated on
- * the footer's horizon line and the sky slides slowly behind it.
- * Pure CSS (animation-timeline: scroll()) — a progressive
- * enhancement; browsers without support simply keep the static
- * scene. Explicitly disabled under prefers-reduced-motion.
+ * Scroll-driven parallax — sky only. The blooms and stars drift over
+ * page scroll while the city (anchored to the footer) scrolls with the
+ * content, so the skyline stays seated on the horizon. Pure CSS
+ * (animation-timeline: scroll()) — a progressive enhancement; browsers
+ * without support simply keep the static scene. Explicitly disabled
+ * under prefers-reduced-motion.
  */
 @supports (animation-timeline: scroll()) {
   .mystic-bg,
@@ -609,12 +592,11 @@
 }
 
 /*
- * City settle. The skyline keeps its anchor on the footer's horizon
- * line (its resting position), but while it enters the viewport it
- * lags upward and "touches down" on the line just as it is fully
- * revealed — parallax that always ends seated. The view() timeline
- * makes this page-length independent: on short pages the skyline is
- * already fully entered at load, so it simply rests on the line.
+ * City settle. The skyline lags upward as it enters the viewport and
+ * lands on the horizon line just as it is fully revealed, ending at
+ * its resting anchor. The view() timeline makes this page-length
+ * independent: on short pages the skyline is already fully entered at
+ * load, so it simply rests on the line.
  */
 @supports (animation-timeline: view()) {
   .city-scape {
