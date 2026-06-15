@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 
@@ -9,8 +10,16 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <article>
-      <h1 className="font-display text-3xl font-bold">About</h1>
-      <div className="mt-6 max-w-prose space-y-4 leading-relaxed">
+      <h1
+        className="reveal font-display text-3xl font-bold"
+        style={{ "--reveal-delay": "0ms" } as CSSProperties}
+      >
+        About
+      </h1>
+      <div
+        className="reveal mt-6 max-w-prose space-y-4 leading-relaxed"
+        style={{ "--reveal-delay": "90ms" } as CSSProperties}
+      >
         <p>
           I&apos;m Nicholas Summers — an engineering leader and full-stack
           developer. I graduated from Michigan State University in 2017 with a
@@ -35,8 +44,16 @@ export default function AboutPage() {
           matters. Also: I am powered almost entirely by burritos.
         </p>
       </div>
-      <h2 className="mt-10 font-display text-xl font-semibold">Get in touch</h2>
-      <p className="mt-3 max-w-prose">
+      <h2
+        className="reveal mt-10 font-display text-xl font-semibold"
+        style={{ "--reveal-delay": "180ms" } as CSSProperties}
+      >
+        Get in touch
+      </h2>
+      <p
+        className="reveal mt-3 max-w-prose"
+        style={{ "--reveal-delay": "270ms" } as CSSProperties}
+      >
         The fastest way to reach me is email:{" "}
         <a href={`mailto:${site.email}`} className="neon-link">
           {site.email}
