@@ -5,9 +5,9 @@ import { projects } from "../src/content/projects";
 test.describe("home page", () => {
   test("renders the intro from the static export", async ({ page }) => {
     await page.goto(`${BASE}/`);
-    await expect(page).toHaveTitle(/Nicholas Summers/);
+    await expect(page).toHaveTitle(/Nick Summers/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Nicholas Summers",
+      "Nick Summers",
     );
   });
 

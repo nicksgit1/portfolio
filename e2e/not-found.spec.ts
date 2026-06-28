@@ -22,6 +22,6 @@ test("404 page links back to home", async ({ page }) => {
   await page.getByRole("link", { name: "Back to home" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Nicholas Summers",
+    "Nick Summers",
   );
 });
