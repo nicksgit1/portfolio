@@ -21,27 +21,27 @@ export default function AboutPage() {
         style={{ "--reveal-delay": "90ms" } as CSSProperties}
       >
         <p>
-          I&apos;m Nicholas Summers — an engineering leader and full-stack
-          developer. I graduated from Michigan State University in 2017 with a
-          dual major in Computer Science and Media &amp; Information, and since
-          2022 I&apos;ve worked on the CMS MDCT suite at Coforma, where I grew
-          from software engineer to senior engineer to Director of Engineering.
-          Today I lead six engineers and help maintain three production
-          applications that state agencies across the country rely on.
+          I&apos;m Nick Summers: an engineering leader and full-stack developer.
+          I graduated from Michigan State University in 2017 with a dual major
+          in Computer Science and Media &amp; Information, and using the
+          experience and knowledge I gained during my time there, I&apos;ve been
+          lucky enough to have built a career working on products that
+          (hopefully) make a difference.
         </p>
         <p>
-          I believe the best engineering leaders stay close to the work. I still
-          review code across our suite, still get excited about the JavaScript
-          ecosystem (TypeScript, React, Next.js, Vite), and still hold the same
-          goal I wrote down years ago: clean, fast, human-benefiting code. Civic
-          tech made that goal concrete — software that makes government work
-          better is the most direct way I&apos;ve found to make the world a
-          little better, one line at a time.
+          I believe the best engineering leaders stay close to the work and
+          people they lead. I still write and review code across our suite,
+          still uplift and mentor and unblocking those around me, and still hold
+          the same goal I had since starting out so many years ago: clean, fast,
+          human-benefiting code. Software that makes people&apos;s lives better
+          is the most direct way I&apos;ve found to make the world a better
+          place, one line at a time.
         </p>
         <p>
           I&apos;m looking for engineering management and director roles, and
           I&apos;m open to senior hands-on positions on teams doing work that
-          matters. Also: I am powered almost entirely by burritos.
+          matters. If you have a project in mind that you think I&apos;d be a
+          good fit for, feel free to reach out!
         </p>
       </div>
       <h2
