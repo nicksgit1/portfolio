@@ -37,6 +37,10 @@
 
   /* Saturated variants for glows/gradients only — never body text. */
   --glow-pink: #ff2d95;
+  /* Hotter, more saturated magenta than --glow-pink; used only for the
+     hero wordmark halo (.neon-script) so the rest of the scene's pink
+     art is untouched. */
+  --glow-magenta: #ff0d9c;
   --glow-cyan: #22d3ee;
   --glow-violet: #7c3aed;
 
@@ -55,6 +59,7 @@
   --color-accent-2: var(--accent-2);
   --color-border: var(--border);
   --color-glow-pink: var(--glow-pink);
+  --color-glow-magenta: var(--glow-magenta);
   --color-glow-cyan: var(--glow-cyan);
   --color-glow-violet: var(--glow-violet);
   --color-glow-gold: var(--glow-gold);
@@ -104,11 +109,11 @@ body {
   /*
    * Neon script wordmark — hand-lettered neon-sign text (the classic
    * retrowave logotype). The class sets face, weight, and the layered
-   * violet glow (shadows are exactly what the --glow-* tokens are
-   * for). Violet rather than pink or cyan on purpose: those two mean
-   * "link" and "hot" respectively, and the wordmark is not a control;
-   * the text color comes from the composing element and must be an
-   * AA-safe token (--foreground or --accent). Used in one place — the
+   * magenta glow (shadows are exactly what the --glow-* tokens are
+   * for); the text color comes from the composing element and must be
+   * an AA-safe token (--foreground or --accent). The magenta here is
+   * glow only — without the link underline it reads as a neon-sign
+   * halo, not the pink-underline link affordance. Used in one place — the
    * name wordmark in the home hero — so it reads as a signature, not
    * a theme. Script faces need their natural case and spacing: don't
    * compose with uppercase or tracking utilities.
@@ -120,12 +125,10 @@ body {
        descenders, which overflow the em box and would otherwise clip
        against adjacent blocks. */
     padding-block: 0.15em;
-    /* Violet is darker than the pink it replaced, so each layer runs
-       a little stronger to keep the same perceived halo. */
     text-shadow:
-      0 0 6px color-mix(in srgb, var(--glow-violet) 85%, transparent),
-      0 0 18px color-mix(in srgb, var(--glow-violet) 65%, transparent),
-      0 0 42px color-mix(in srgb, var(--glow-violet) 50%, transparent);
+      0 0 6px color-mix(in srgb, var(--glow-magenta) 95%, transparent),
+      0 0 18px color-mix(in srgb, var(--glow-magenta) 80%, transparent),
+      0 0 42px color-mix(in srgb, var(--glow-magenta) 65%, transparent);
   }
 }
 
