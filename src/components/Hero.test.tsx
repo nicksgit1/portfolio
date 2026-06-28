@@ -14,7 +14,17 @@ describe("Hero", () => {
 
   it("renders the tagline", () => {
     render(<Hero />);
-    expect(screen.getByText(site.tagline)).toBeInTheDocument();
+    // The tagline is split across nodes to link the company name, so match
+    // the paragraph element and assert on its full text content.
+    expect(
+      screen.getByText((_content, element) => element?.tagName === "P"),
+    ).toHaveTextContent(site.tagline);
+  });
+
+  it("links the company name in the tagline", () => {
+    render(<Hero />);
+    const link = screen.getByRole("link", { name: site.company });
+    expect(link).toHaveAttribute("href", site.companyUrl);
   });
 
   it("gives the portrait meaningful alt text", () => {

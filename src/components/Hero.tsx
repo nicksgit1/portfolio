@@ -24,6 +24,9 @@ const FLICKER_LETTERS: Record<number, string> = {
  * and the tagline running the content width.
  */
 export function Hero() {
+  // The tagline names the employer once; link that word out to the company.
+  const [beforeCompany, afterCompany] = site.tagline.split(site.company);
+
   return (
     <section aria-labelledby="intro-heading">
       <div className="hero-card">
@@ -64,7 +67,16 @@ export function Hero() {
           className="reveal text-base text-muted"
           style={{ "--reveal-delay": "180ms" } as CSSProperties}
         >
-          {site.tagline}
+          {beforeCompany}
+          <a
+            href={site.companyUrl}
+            className="neon-link"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {site.company}
+          </a>
+          {afterCompany}
         </p>
       </div>
     </section>
