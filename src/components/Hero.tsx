@@ -14,8 +14,8 @@ import avatar from "@/assets/avatar2.jpg";
 const FLICKER_LETTERS: Record<number, string> = {
   1: "0.2s",
   6: "0.4s",
-  11: "0.65s",
-  12: "0.65s",
+  7: "0.65s",
+  8: "0.65s",
 };
 
 /**
