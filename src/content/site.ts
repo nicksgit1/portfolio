@@ -5,7 +5,7 @@ export const site = {
   name: "Nicholas Summers",
   role: "Director of Engineering",
   tagline:
-    "Director of Engineering @ Coforma. I lead teams building civic tech used by every US state while still passionate about shipping code end to end.",
+    "Director of Engineering @ Coforma. I lead teams building civic tech used by every US state while still being passionate about shipping code end to end.",
   /** Employer linked from the tagline; company name must appear verbatim in `tagline`. */
   company: "Coforma",
   companyUrl: "https://coforma.io/",
