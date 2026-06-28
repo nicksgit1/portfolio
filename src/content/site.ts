@@ -2,7 +2,7 @@
  * Site-wide content.
  */
 export const site = {
-  name: "Nicholas Summers",
+  name: "Nick Summers",
   role: "Director of Engineering",
   tagline:
     "Director of Engineering @ Coforma. I lead teams building civic tech used by every US state while still being passionate about shipping code end to end.",
